@@ -1,0 +1,56 @@
+# Ders Çalışma Kartları - örnek sorular (UTF-8)
+DERS	Matematik
+DERS	Türkçe
+DERS	Fen Bilimleri
+DERS	Sosyal Bilgiler
+DERS	İngilizce
+KART	Matematik	7 + 8 kaçtır?	15
+KART	Matematik	24 - 9 kaçtır?	15
+KART	Matematik	6 x 4 kaçtır?	24
+KART	Matematik	36 ÷ 6 kaçtır?	6
+KART	Matematik	100'ün yarısı kaçtır?	50
+KART	Matematik	Bir üçgenin kaç kenarı vardır?	3
+KART	Matematik	Bir düzine kaç tanedir?	12
+KART	Matematik	1 metre kaç santimetredir?	100
+KART	Matematik	45 + 25 kaçtır?	70
+KART	Matematik	9 x 5 kaçtır?	45
+KART	Türkçe	Büyük kelimesinin zıt anlamlısı nedir?	küçük
+KART	Türkçe	Siyah kelimesinin eş anlamlısı nedir?	kara
+KART	Türkçe	Hızlı kelimesinin zıt anlamlısı nedir?	yavaş
+KART	Türkçe	Okul kelimesi kaç hecelidir?	2
+KART	Türkçe	Kitap kelimesi kaç harflidir?	5
+KART	Türkçe	Soru cümlesinin sonuna hangi işaret konur?	soru işareti
+KART	Türkçe	Gece kelimesinin zıt anlamlısı nedir?	gündüz
+KART	Türkçe	Yaşlı kelimesinin zıt anlamlısı nedir?	genç
+KART	Türkçe	Elma kelimesinin ilk harfi nedir?	e
+KART	Türkçe	Ev kelimesinin çoğulu nedir?	evler
+KART	Fen Bilimleri	Dünya'nın doğal uydusunun adı nedir?	Ay
+KART	Fen Bilimleri	Görme duyu organımız nedir?	göz
+KART	Fen Bilimleri	İşitme duyu organımız nedir?	kulak
+KART	Fen Bilimleri	Suyun katı hâline ne denir?	buz
+KART	Fen Bilimleri	Dünya'ya en yakın yıldız hangisidir?	Güneş
+KART	Fen Bilimleri	Koku alma duyu organımız nedir?	burun
+KART	Fen Bilimleri	Kanı vücudumuza pompalayan organ hangisidir?	kalp
+KART	Fen Bilimleri	Solunum yapmamızı sağlayan temel organlarımız nelerdir?	akciğerler
+KART	Fen Bilimleri	Su normal atmosfer basıncında kaç derece Celsius'ta donar?	0
+KART	Fen Bilimleri	Bir mıknatısın kaç kutbu vardır?	2
+KART	Sosyal Bilgiler	Türkiye'nin başkenti neresidir?	Ankara
+KART	Sosyal Bilgiler	Türkiye Cumhuriyeti'nin kurucusunun soyadı nedir?	Atatürk
+KART	Sosyal Bilgiler	Cumhuriyet Bayramı hangi ayda kutlanır?	Ekim
+KART	Sosyal Bilgiler	Bir yılda kaç ay vardır?	12
+KART	Sosyal Bilgiler	Bir haftada kaç gün vardır?	7
+KART	Sosyal Bilgiler	Güneş hangi yönden doğar?	doğu
+KART	Sosyal Bilgiler	Güneş hangi yönden batar?	batı
+KART	Sosyal Bilgiler	Türkiye'nin para birimi nedir?	Türk lirası
+KART	Sosyal Bilgiler	Ulusal Egemenlik ve Çocuk Bayramı hangi ayda kutlanır?	Nisan
+KART	Sosyal Bilgiler	İstiklal Marşı'nın yazarı kimdir?	Mehmet Akif Ersoy
+KART	İngilizce	Elma kelimesinin İngilizcesi nedir?	apple
+KART	İngilizce	Kedi kelimesinin İngilizcesi nedir?	cat
+KART	İngilizce	Köpek kelimesinin İngilizcesi nedir?	dog
+KART	İngilizce	Kırmızı kelimesinin İngilizcesi nedir?	red
+KART	İngilizce	Mavi kelimesinin İngilizcesi nedir?	blue
+KART	İngilizce	Su kelimesinin İngilizcesi nedir?	water
+KART	İngilizce	Kitap kelimesinin İngilizcesi nedir?	book
+KART	İngilizce	Bir sayısının İngilizcesi nedir?	one
+KART	İngilizce	Beş sayısının İngilizcesi nedir?	five
+KART	İngilizce	Okul kelimesinin İngilizcesi nedir?	school

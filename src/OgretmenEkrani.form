@@ -1,0 +1,177 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<form xmlns="http://www.intellij.com/uidesigner/form/" version="1" bind-to-class="OgretmenEkrani">
+  <grid id="7dec231d" binding="anaPanel" layout-manager="BorderLayout" hgap="0" vgap="8">
+    <constraints>
+      <xy x="20" y="20" width="900" height="620"/>
+    </constraints>
+    <properties/>
+    <border type="empty">
+      <size top="12" left="12" bottom="12" right="12"/>
+    </border>
+    <children>
+      <grid id="b14854ac" layout-manager="BorderLayout" hgap="0" vgap="6">
+        <constraints border-constraint="North"/>
+        <properties/>
+        <border type="none"/>
+        <children>
+          <component id="6a0ec8da" class="javax.swing.JLabel">
+            <constraints border-constraint="North"/>
+            <properties>
+
+              <horizontalAlignment value="0"/>
+              <text value="Öğretmen Ekranı"/>
+            </properties>
+          </component>
+          <grid id="1a3cbd78" layout-manager="FlowLayout" hgap="10" vgap="5" flow-align="0">
+            <constraints border-constraint="Center"/>
+            <properties/>
+            <border type="none"/>
+            <children>
+              <component id="f8b6703a" class="javax.swing.JLabel">
+                <constraints/>
+                <properties>
+
+                  <text value="Ders:"/>
+                </properties>
+              </component>
+              <component id="0859d195" class="javax.swing.JComboBox" binding="dersKutusu">
+                <constraints/>
+                <properties>
+
+                </properties>
+              </component>
+              <component id="08c5d0f8" class="javax.swing.JButton" binding="yeniDersButonu">
+                <constraints/>
+                <properties>
+
+                  <text value="Yeni Ders Ekle"/>
+                </properties>
+              </component>
+              <component id="872fa078" class="javax.swing.JLabel" binding="kartSayisiEtiketi">
+                <constraints/>
+                <properties>
+
+                  <text value=" "/>
+                </properties>
+              </component>
+            </children>
+          </grid>
+        </children>
+      </grid>
+      <scrollpane id="d0678be2">
+        <constraints border-constraint="Center"/>
+        <properties/>
+        <border type="none"/>
+        <children>
+          <component id="acaac6c8" class="javax.swing.JTable" binding="kartTablosu">
+            <constraints/>
+            <properties/>
+          </component>
+        </children>
+      </scrollpane>
+      <grid id="65bcc906" layout-manager="BorderLayout" hgap="0" vgap="8">
+        <constraints border-constraint="South"/>
+        <properties/>
+        <border type="none"/>
+        <children>
+          <grid id="e2a4179a" layout-manager="GridLayoutManager" row-count="2" column-count="2" same-size-horizontally="false" same-size-vertically="false" hgap="10" vgap="8">
+            <margin top="0" left="0" bottom="0" right="0"/>
+            <constraints border-constraint="North"/>
+            <properties/>
+            <border type="none"/>
+            <children>
+              <component id="f9af964e" class="javax.swing.JLabel">
+                <constraints>
+                  <grid row="0" column="0" row-span="1" col-span="1" vsize-policy="0" hsize-policy="0" anchor="8" fill="0" indent="0" use-parent-layout="false"/>
+                </constraints>
+                <properties>
+
+                  <text value="Soru:"/>
+                </properties>
+              </component>
+              <component id="0ede8ab1" class="javax.swing.JTextField" binding="soruGirisAlani">
+                <constraints>
+                  <grid row="0" column="1" row-span="1" col-span="1" vsize-policy="0" hsize-policy="6" anchor="8" fill="1" indent="0" use-parent-layout="false">
+                    <preferred-size width="150" height="-1"/>
+                  </grid>
+                </constraints>
+                <properties>
+
+                </properties>
+              </component>
+              <component id="a98bcd67" class="javax.swing.JLabel">
+                <constraints>
+                  <grid row="1" column="0" row-span="1" col-span="1" vsize-policy="0" hsize-policy="0" anchor="8" fill="0" indent="0" use-parent-layout="false"/>
+                </constraints>
+                <properties>
+
+                  <text value="Cevap:"/>
+                </properties>
+              </component>
+              <component id="1d05163c" class="javax.swing.JTextField" binding="cevapGirisAlani">
+                <constraints>
+                  <grid row="1" column="1" row-span="1" col-span="1" vsize-policy="0" hsize-policy="6" anchor="8" fill="1" indent="0" use-parent-layout="false">
+                    <preferred-size width="150" height="-1"/>
+                  </grid>
+                </constraints>
+                <properties>
+
+                </properties>
+              </component>
+            </children>
+          </grid>
+          <grid id="e4a055fb" layout-manager="FlowLayout" hgap="10" vgap="5" flow-align="1">
+            <constraints border-constraint="Center"/>
+            <properties/>
+            <border type="none"/>
+            <children>
+              <component id="4867c07c" class="javax.swing.JButton" binding="kartEkleButonu">
+                <constraints/>
+                <properties>
+
+                  <text value="Kart Ekle"/>
+                </properties>
+              </component>
+              <component id="97173628" class="javax.swing.JButton" binding="kartGuncelleButonu">
+                <constraints/>
+                <properties>
+
+                  <text value="Güncelle"/>
+                </properties>
+              </component>
+              <component id="2cc4f781" class="javax.swing.JButton" binding="kartSilButonu">
+                <constraints/>
+                <properties>
+
+                  <text value="Sil"/>
+                </properties>
+              </component>
+              <component id="00cf1891" class="javax.swing.JButton" binding="formuTemizleButonu">
+                <constraints/>
+                <properties>
+
+                  <text value="Temizle"/>
+                </properties>
+              </component>
+              <component id="f28a2aa8" class="javax.swing.JButton" binding="anaMenuButonu">
+                <constraints/>
+                <properties>
+
+                  <text value="Ana Menü"/>
+                </properties>
+              </component>
+            </children>
+          </grid>
+          <component id="9b8bef06" class="javax.swing.JLabel" binding="durumEtiketi">
+            <constraints border-constraint="South"/>
+            <properties>
+
+              <horizontalAlignment value="0"/>
+              <text value=" "/>
+            </properties>
+          </component>
+        </children>
+      </grid>
+    </children>
+  </grid>
+</form>

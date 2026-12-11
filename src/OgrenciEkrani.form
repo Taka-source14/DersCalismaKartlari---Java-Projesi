@@ -1,0 +1,240 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<form xmlns="http://www.intellij.com/uidesigner/form/" version="1" bind-to-class="OgrenciEkrani">
+  <grid id="1d7ebd2a" binding="anaPanel" layout-manager="BorderLayout" hgap="0" vgap="8">
+    <constraints>
+      <xy x="20" y="20" width="900" height="620"/>
+    </constraints>
+    <properties/>
+    <border type="empty">
+      <size top="12" left="12" bottom="12" right="12"/>
+    </border>
+    <children>
+      <grid id="050c183e" layout-manager="BorderLayout" hgap="0" vgap="6">
+        <constraints border-constraint="North"/>
+        <properties/>
+        <border type="none"/>
+        <children>
+          <component id="2d2b77ca" class="javax.swing.JLabel">
+            <constraints border-constraint="North"/>
+            <properties>
+
+              <horizontalAlignment value="0"/>
+              <text value="Öğrenci Ekranı"/>
+            </properties>
+          </component>
+          <grid id="be6875f6" layout-manager="BorderLayout" hgap="10" vgap="0">
+            <constraints border-constraint="Center"/>
+            <properties/>
+            <border type="none"/>
+            <children>
+              <grid id="6b61a2ae" layout-manager="FlowLayout" hgap="10" vgap="5" flow-align="0">
+                <constraints border-constraint="West"/>
+                <properties/>
+                <border type="none"/>
+                <children>
+                  <component id="f664fd57" class="javax.swing.JLabel">
+                    <constraints/>
+                    <properties>
+
+                      <text value="Ders:"/>
+                    </properties>
+                  </component>
+                  <component id="059250e0" class="javax.swing.JComboBox" binding="dersKutusu">
+                    <constraints/>
+                    <properties>
+
+                    </properties>
+                  </component>
+                </children>
+              </grid>
+              <component id="df86e0ba" class="javax.swing.JLabel" binding="kartNoEtiketi">
+                <constraints border-constraint="Center"/>
+                <properties>
+
+                  <horizontalAlignment value="4"/>
+                  <text value="Kart yok"/>
+                </properties>
+              </component>
+            </children>
+          </grid>
+        </children>
+      </grid>
+      <grid id="3e41f826" layout-manager="GridLayoutManager" row-count="2" column-count="1" same-size-horizontally="false" same-size-vertically="false" hgap="0" vgap="12">
+        <margin top="0" left="0" bottom="0" right="0"/>
+        <constraints border-constraint="Center"/>
+        <properties/>
+        <border type="none"/>
+        <children>
+          <scrollpane id="6ce0a038">
+            <constraints>
+              <grid row="0" column="0" row-span="1" col-span="1" vsize-policy="7" hsize-policy="7" anchor="0" fill="3" indent="0" use-parent-layout="false">
+                <preferred-size width="200" height="80"/>
+              </grid>
+            </constraints>
+            <properties/>
+            <border type="none"/>
+            <children>
+              <component id="6c900936" class="javax.swing.JTextArea" binding="soruAlani">
+                <constraints/>
+                <properties>
+
+                  <editable value="false"/>
+                  <lineWrap value="true"/>
+                  <wrapStyleWord value="true"/>
+                </properties>
+              </component>
+            </children>
+          </scrollpane>
+          <scrollpane id="e563ae0a">
+            <constraints>
+              <grid row="1" column="0" row-span="1" col-span="1" vsize-policy="7" hsize-policy="7" anchor="0" fill="3" indent="0" use-parent-layout="false">
+                <preferred-size width="200" height="80"/>
+              </grid>
+            </constraints>
+            <properties/>
+            <border type="none"/>
+            <children>
+              <component id="823f1b56" class="javax.swing.JTextArea" binding="cevapAlani">
+                <constraints/>
+                <properties>
+
+                  <editable value="false"/>
+                  <lineWrap value="true"/>
+                  <wrapStyleWord value="true"/>
+                </properties>
+              </component>
+            </children>
+          </scrollpane>
+        </children>
+      </grid>
+      <grid id="deaa216e" layout-manager="GridLayoutManager" row-count="4" column-count="1" same-size-horizontally="false" same-size-vertically="false" hgap="0" vgap="2">
+        <margin top="0" left="0" bottom="0" right="0"/>
+        <constraints border-constraint="South"/>
+        <properties/>
+        <border type="none"/>
+        <children>
+          <grid id="cdfc0d8f" layout-manager="FlowLayout" hgap="25" vgap="2" flow-align="1">
+            <constraints>
+              <grid row="0" column="0" row-span="1" col-span="1" vsize-policy="0" hsize-policy="7" anchor="0" fill="1" indent="0" use-parent-layout="false"/>
+            </constraints>
+            <properties/>
+            <border type="none"/>
+            <children>
+              <component id="8e6c5b0a" class="javax.swing.JLabel" binding="dogruEtiketi">
+                <constraints/>
+                <properties>
+
+                  <text value="Doğru: 0"/>
+                </properties>
+              </component>
+              <component id="64f56cf7" class="javax.swing.JLabel" binding="yanlisEtiketi">
+                <constraints/>
+                <properties>
+
+                  <text value="Yanlış: 0"/>
+                </properties>
+              </component>
+            </children>
+          </grid>
+          <grid id="90b2a9ed" layout-manager="FlowLayout" hgap="10" vgap="2" flow-align="1">
+            <constraints>
+              <grid row="1" column="0" row-span="1" col-span="1" vsize-policy="0" hsize-policy="7" anchor="0" fill="1" indent="0" use-parent-layout="false"/>
+            </constraints>
+            <properties/>
+            <border type="none"/>
+            <children>
+              <component id="f4400810" class="javax.swing.JButton" binding="oncekiButonu">
+                <constraints/>
+                <properties>
+
+                  <text value="Önceki"/>
+                </properties>
+              </component>
+              <component id="d5a9f6ec" class="javax.swing.JButton" binding="cevapGosterButonu">
+                <constraints/>
+                <properties>
+
+                  <text value="Cevabı Göster"/>
+                </properties>
+              </component>
+              <component id="36aee8f6" class="javax.swing.JButton" binding="sonrakiButonu">
+                <constraints/>
+                <properties>
+
+                  <text value="Sonraki"/>
+                </properties>
+              </component>
+              <component id="55e83e98" class="javax.swing.JButton" binding="rastgeleButonu">
+                <constraints/>
+                <properties>
+
+                  <text value="Rastgele Kart"/>
+                </properties>
+              </component>
+            </children>
+          </grid>
+          <grid id="833d4ba1" layout-manager="FlowLayout" hgap="10" vgap="2" flow-align="1">
+            <constraints>
+              <grid row="2" column="0" row-span="1" col-span="1" vsize-policy="0" hsize-policy="7" anchor="0" fill="1" indent="0" use-parent-layout="false"/>
+            </constraints>
+            <properties/>
+            <border type="none"/>
+            <children>
+              <component id="74fec969" class="javax.swing.JButton" binding="dogruButonu">
+                <constraints/>
+                <properties>
+
+                  <text value="Doğru"/>
+                </properties>
+              </component>
+              <component id="0db34385" class="javax.swing.JButton" binding="yanlisButonu">
+                <constraints/>
+                <properties>
+
+                  <text value="Yanlış"/>
+                </properties>
+              </component>
+              <component id="e7333e68" class="javax.swing.JButton" binding="oturumuBitirButonu">
+                <constraints/>
+                <properties>
+
+                  <text value="Sonucu Gör"/>
+                </properties>
+              </component>
+              <component id="018cfaab" class="javax.swing.JButton" binding="yeniOturumButonu">
+                <constraints/>
+                <properties>
+
+                  <text value="Yeni Oturum"/>
+                </properties>
+              </component>
+            </children>
+          </grid>
+          <grid id="f925a343" layout-manager="FlowLayout" hgap="10" vgap="2" flow-align="1">
+            <constraints>
+              <grid row="3" column="0" row-span="1" col-span="1" vsize-policy="0" hsize-policy="7" anchor="0" fill="1" indent="0" use-parent-layout="false"/>
+            </constraints>
+            <properties/>
+            <border type="none"/>
+            <children>
+              <component id="f579c2bb" class="javax.swing.JButton" binding="zorluOyunButonu">
+                <constraints/>
+                <properties>
+
+                  <text value="Zorlu Oyun Modu"/>
+                </properties>
+              </component>
+              <component id="f5dfa327" class="javax.swing.JButton" binding="anaMenuButonu">
+                <constraints/>
+                <properties>
+
+                  <text value="Ana Menü"/>
+                </properties>
+              </component>
+            </children>
+          </grid>
+        </children>
+      </grid>
+    </children>
+  </grid>
+</form>

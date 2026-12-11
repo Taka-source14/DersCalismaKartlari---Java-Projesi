@@ -1,0 +1,182 @@
+import java.io.IOException;
+import java.nio.charset.StandardCharsets;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.nio.file.Paths;
+import java.nio.file.StandardCopyOption;
+import java.util.ArrayList;
+import java.util.List;
+
+// Dersleri ve kartları bellekte tutar, UTF-8 metin dosyasına kaydeder / dosyadan yükler.
+//
+// Dosya biçimi (her satırda alanlar TAB karakteriyle ayrılır):
+//   DERS <TAB> dersAdi
+//   KART <TAB> dersAdi <TAB> soru <TAB> cevap
+// Soru/cevap içindeki \ , TAB ve satır sonu karakterleri dosyaya \\ , \t , \n olarak yazılır,
+// böylece özel karakterler dosya yapısını bozmaz.
+public class VeriDeposu {
+
+    private static final String DOSYA_ADI = "kartlar.txt";
+    private static final String[] VARSAYILAN_DERSLER =
+            {"Matematik", "Türkçe", "Fen Bilimleri", "Sosyal Bilgiler", "İngilizce"};
+
+    private final Path dosyaYolu;
+    private final ArrayList<Ders> dersler = new ArrayList<>();
+
+    public VeriDeposu() {
+        this(Paths.get(DOSYA_ADI));
+    }
+
+    public VeriDeposu(Path dosyaYolu) {
+        this.dosyaYolu = dosyaYolu;
+    }
+
+    public ArrayList<Ders> getDersler() {
+        return dersler;
+    }
+
+    // Aynı adlı ders varsa onu, yoksa null döndürür.
+    public Ders dersBul(String ad) {
+        for (Ders ders : dersler) {
+            if (ders.adiAyniMi(ad)) {
+                return ders;
+            }
+        }
+        return null;
+    }
+
+    public Ders dersEkle(String ad) {
+        Ders yeniDers = new Ders(ad.trim());
+        dersler.add(yeniDers);
+        return yeniDers;
+    }
+
+    // Dosyadan okur. Dosya yoksa ya da okunamıyorsa uygulama çökmez, varsayılan dersler yüklenir.
+    // Dosya okunamadıysa false döner (dosya yoksa sorun sayılmaz).
+    public boolean yukle() {
+        dersler.clear();
+        boolean sorunYok = true;
+
+        if (Files.exists(dosyaYolu)) {
+            try {
+                List<String> satirlar = Files.readAllLines(dosyaYolu, StandardCharsets.UTF_8);
+                for (String satir : satirlar) {
+                    satiriIsle(satir);
+                }
+            } catch (IOException | RuntimeException e) {
+                sorunYok = false;
+                dersler.clear();
+                bozukDosyayiYedekle();
+            }
+        }
+
+        if (dersler.isEmpty()) {
+            for (String ad : VARSAYILAN_DERSLER) {
+                dersler.add(new Ders(ad));
+            }
+        }
+        return sorunYok;
+    }
+
+    // Tüm dersleri ve kartları dosyaya yazar. Önce geçici dosyaya yazılır, sonra asıl dosyanın üzerine taşınır.
+    public void kaydet() throws IOException {
+        ArrayList<String> satirlar = new ArrayList<>();
+        satirlar.add("# Ders Çalışma Kartları veri dosyası (UTF-8). Alanlar TAB ile ayrılır.");
+        for (Ders ders : dersler) {
+            satirlar.add("DERS\t" + kacir(ders.getAd()));
+        }
+        for (Ders ders : dersler) {
+            for (CalismaKarti kart : ders.getKartlar()) {
+                satirlar.add("KART\t" + kacir(ders.getAd()) + "\t"
+                        + kacir(kart.getSoru()) + "\t" + kacir(kart.getCevap()));
+            }
+        }
+
+        Path gecici = Paths.get(dosyaYolu.toString() + ".tmp");
+        Files.write(gecici, satirlar, StandardCharsets.UTF_8);
+        Files.move(gecici, dosyaYolu, StandardCopyOption.REPLACE_EXISTING);
+    }
+
+    // Dosyadaki tek bir satırı yorumlar; bozuk satırlar sessizce atlanır.
+    private void satiriIsle(String satir) {
+        if (satir.startsWith("﻿")) {
+            satir = satir.substring(1); // Not Defteri'nin eklediği BOM işareti
+        }
+        if (satir.trim().isEmpty() || satir.startsWith("#")) {
+            return;
+        }
+
+        String[] parcalar = satir.split("\t", -1);
+        if (parcalar[0].equals("DERS") && parcalar.length == 2) {
+            dersGetirVeyaEkle(coz(parcalar[1]));
+        } else if (parcalar[0].equals("KART") && parcalar.length == 4) {
+            Ders ders = dersGetirVeyaEkle(coz(parcalar[1]));
+            if (ders != null) {
+                ders.kartEkle(new CalismaKarti(coz(parcalar[2]), coz(parcalar[3])));
+            }
+        }
+    }
+
+    private Ders dersGetirVeyaEkle(String ad) {
+        if (ad.trim().isEmpty()) {
+            return null;
+        }
+        Ders ders = dersBul(ad);
+        if (ders == null) {
+            ders = dersEkle(ad);
+        }
+        return ders;
+    }
+
+    // Okunamayan dosyanın üzerine yazılıp veri kaybolmasın diye kopyası alınır.
+    private void bozukDosyayiYedekle() {
+        try {
+            Path yedek = Paths.get(dosyaYolu.toString() + ".yedek");
+            Files.copy(dosyaYolu, yedek, StandardCopyOption.REPLACE_EXISTING);
+        } catch (IOException e) {
+            // Yedek alınamazsa yapılacak bir şey yok; uygulama çalışmaya devam eder.
+        }
+    }
+
+    // Özel karakterleri dosyaya yazılabilir hâle getirir.
+    static String kacir(String metin) {
+        StringBuilder sonuc = new StringBuilder();
+        for (char c : metin.toCharArray()) {
+            if (c == '\\') {
+                sonuc.append("\\\\");
+            } else if (c == '\t') {
+                sonuc.append("\\t");
+            } else if (c == '\n') {
+                sonuc.append("\\n");
+            } else if (c == '\r') {
+                sonuc.append("\\r");
+            } else {
+                sonuc.append(c);
+            }
+        }
+        return sonuc.toString();
+    }
+
+    // kacir() işleminin tersi.
+    static String coz(String metin) {
+        StringBuilder sonuc = new StringBuilder();
+        for (int i = 0; i < metin.length(); i++) {
+            char c = metin.charAt(i);
+            if (c == '\\' && i + 1 < metin.length()) {
+                char sonraki = metin.charAt(++i);
+                if (sonraki == 't') {
+                    sonuc.append('\t');
+                } else if (sonraki == 'n') {
+                    sonuc.append('\n');
+                } else if (sonraki == 'r') {
+                    sonuc.append('\r');
+                } else {
+                    sonuc.append(sonraki);
+                }
+            } else {
+                sonuc.append(c);
+            }
+        }
+        return sonuc.toString();
+    }
+}
