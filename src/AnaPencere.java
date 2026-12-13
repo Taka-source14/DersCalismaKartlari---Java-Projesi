@@ -19,7 +19,9 @@ public class AnaPencere {
 
     private final JFrame pencere;
     private final VeriDeposu veriDeposu;
-    private final boolean veriDosyasiOkundu;
+    private final String veriHatasi;       // null ise dosya sorunsuz okundu
+    private final String kullaniciHatasi;
+    private Kullanici aktifKullanici; // giriş yapan hesap (çıkışta null)
 
     private final GirisEkrani girisEkrani;
     private final OgretmenEkrani ogretmenEkrani;
@@ -30,13 +32,14 @@ public class AnaPencere {
     public AnaPencere() {
         // Önce kayıtlı dersler ve kartlar dosyadan yüklenir
         veriDeposu = new VeriDeposu();
-        veriDosyasiOkundu = veriDeposu.yukle();
+        veriHatasi = veriDeposu.yukle();
+        kullaniciHatasi = veriDeposu.kullanicilariYukle();
 
-        girisEkrani = new GirisEkrani(this);
+        girisEkrani = new GirisEkrani(this, veriDeposu);
         ogretmenEkrani = new OgretmenEkrani(this, veriDeposu);
         ogrenciEkrani = new OgrenciEkrani(this, veriDeposu);
         oyunEkrani = new OyunEkrani(this);
-        sonucEkrani = new SonucEkrani(this);
+        sonucEkrani = new SonucEkrani(this, veriDeposu);
 
         anaPanel.add(girisEkrani.getAnaPanel(), GIRIS);
         anaPanel.add(ogretmenEkrani.getAnaPanel(), OGRETMEN);
@@ -53,15 +56,36 @@ public class AnaPencere {
 
     public void goster() {
         pencere.setVisible(true);
-        if (!veriDosyasiOkundu) {
-            JOptionPane.showMessageDialog(pencere,
-                    "Veri dosyası (kartlar.txt) okunamadı. Varsayılan dersler yüklendi.\n"
-                            + "Eski dosyanın yedeği kartlar.txt.yedek adıyla saklandı.",
+        // Dosyalar okunamadıysa uygulama varsayılan verilerle açılır ve kullanıcı uyarılır
+        if (veriHatasi != null) {
+            JOptionPane.showMessageDialog(pencere, veriHatasi + "\nVarsayılan dersler yüklendi.",
+                    "Uyarı", JOptionPane.WARNING_MESSAGE);
+        }
+        if (kullaniciHatasi != null) {
+            JOptionPane.showMessageDialog(pencere, kullaniciHatasi + "\nÖrnek hesaplarla giriş yapabilirsiniz.",
                     "Uyarı", JOptionPane.WARNING_MESSAGE);
         }
     }
 
-    public void girisEkraniniAc() {
+    public Kullanici getAktifKullanici() {
+        return aktifKullanici;
+    }
+
+    // Giriş başarılıysa rolüne göre öğretmen ya da öğrenci ekranı açılır
+    public void girisYapildi(Kullanici kullanici) {
+        aktifKullanici = kullanici;
+        pencere.setTitle("Ders Çalışma Kartları - " + kullanici.getKullaniciAdi());
+        if (kullanici.ogretmenMi()) {
+            ogretmenEkraniniAc();
+        } else {
+            ogrenciEkraniniAc();
+        }
+    }
+
+    public void cikisYap() {
+        aktifKullanici = null;
+        pencere.setTitle("Ders Çalışma Kartları");
+        girisEkrani.ekranAcildi();
         ekraniGoster(GIRIS);
     }
 

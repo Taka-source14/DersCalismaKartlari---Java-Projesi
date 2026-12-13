@@ -6,16 +6,22 @@ import javax.swing.JPanel;
 import javax.swing.JTable;
 import javax.swing.JTextField;
 import javax.swing.ListSelectionModel;
+import javax.swing.RowFilter;
+import javax.swing.event.DocumentEvent;
+import javax.swing.event.DocumentListener;
 import javax.swing.event.ListSelectionEvent;
 import javax.swing.event.ListSelectionListener;
 import javax.swing.table.DefaultTableModel;
+import javax.swing.table.TableRowSorter;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.io.IOException;
+import java.nio.file.AccessDeniedException;
+import java.util.regex.Pattern;
 
 // Öğretmen ekranı: ders seçme, yeni ders ekleme, kart ekleme / düzenleme / silme.
 // Her değişiklikten sonra veriler otomatik olarak dosyaya kaydedilir.
-public class OgretmenEkrani implements ActionListener, ListSelectionListener {
+public class OgretmenEkrani implements ActionListener, ListSelectionListener, DocumentListener {
 
     // Form bileşenleri (OgretmenEkrani.form)
     private JPanel anaPanel;
@@ -29,12 +35,14 @@ public class OgretmenEkrani implements ActionListener, ListSelectionListener {
     private JButton kartGuncelleButonu;
     private JButton kartSilButonu;
     private JButton formuTemizleButonu;
-    private JButton anaMenuButonu;
+    private JButton cikisButonu;
     private JLabel durumEtiketi;
+    private JTextField aramaAlani;
 
     private final AnaPencere pencere;
     private final VeriDeposu veriDeposu;
     private final DefaultTableModel tabloModeli;
+    private final TableRowSorter<DefaultTableModel> siralayici; // sıralama ve arama filtresi
 
     // Liste/tablo program tarafından doldurulurken olayların çalışmaması için
     private boolean listeYukleniyor = false;
@@ -49,8 +57,19 @@ public class OgretmenEkrani implements ActionListener, ListSelectionListener {
             public boolean isCellEditable(int satir, int sutun) {
                 return false;
             }
+
+            // "No" sütunu sayı olarak sıralansın (1, 2, 10 sırası; metin olsaydı 1, 10, 2 olurdu)
+            @Override
+            public Class<?> getColumnClass(int sutun) {
+                return sutun == 0 ? Integer.class : String.class;
+            }
         };
         kartTablosu.setModel(tabloModeli);
+
+        // Sütun başlığına tıklayınca sıralama, arama kutusuna yazınca filtreleme yapılır
+        siralayici = new TableRowSorter<>(tabloModeli);
+        kartTablosu.setRowSorter(siralayici);
+        aramaAlani.getDocument().addDocumentListener(this);
         kartTablosu.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
         kartTablosu.getColumnModel().getColumn(0).setMaxWidth(50);
 
@@ -61,7 +80,7 @@ public class OgretmenEkrani implements ActionListener, ListSelectionListener {
         kartGuncelleButonu.addActionListener(this);
         kartSilButonu.addActionListener(this);
         formuTemizleButonu.addActionListener(this);
-        anaMenuButonu.addActionListener(this);
+        cikisButonu.addActionListener(this);
     }
 
     public JPanel getAnaPanel() {
@@ -70,6 +89,7 @@ public class OgretmenEkrani implements ActionListener, ListSelectionListener {
 
     // Ekran her açıldığında ders listesi ve kart tablosu yenilenir
     public void ekranAcildi() {
+        aramaAlani.setText("");
         dersListesiniYenile((Ders) dersKutusu.getSelectedItem());
         tabloyuYenile();
         formuTemizle();
@@ -95,8 +115,8 @@ public class OgretmenEkrani implements ActionListener, ListSelectionListener {
             kartSil();
         } else if (kaynak == formuTemizleButonu) {
             formuTemizle();
-        } else if (kaynak == anaMenuButonu) {
-            pencere.girisEkraniniAc();
+        } else if (kaynak == cikisButonu) {
+            pencere.cikisYap();
         }
     }
 
@@ -107,7 +127,7 @@ public class OgretmenEkrani implements ActionListener, ListSelectionListener {
             return;
         }
         Ders ders = secilenDers();
-        int satir = kartTablosu.getSelectedRow();
+        int satir = seciliKartSirasi();
         if (ders != null && satir >= 0 && satir < ders.kartSayisi()) {
             CalismaKarti kart = ders.getKartlar().get(satir);
             soruGirisAlani.setText(kart.getSoru());
@@ -159,7 +179,7 @@ public class OgretmenEkrani implements ActionListener, ListSelectionListener {
 
     private void kartGuncelle() {
         Ders ders = secilenDers();
-        int satir = kartTablosu.getSelectedRow();
+        int satir = seciliKartSirasi();
         if (ders == null || satir < 0) {
             uyariGoster("Güncellemek için tablodan bir kart seçiniz.");
             return;
@@ -179,7 +199,7 @@ public class OgretmenEkrani implements ActionListener, ListSelectionListener {
 
     private void kartSil() {
         Ders ders = secilenDers();
-        int satir = kartTablosu.getSelectedRow();
+        int satir = seciliKartSirasi();
         if (ders == null || satir < 0) {
             uyariGoster("Silmek için tablodan bir kart seçiniz.");
             return;
@@ -200,11 +220,53 @@ public class OgretmenEkrani implements ActionListener, ListSelectionListener {
         try {
             veriDeposu.kaydet();
             durumEtiketi.setText(mesaj + " (Dosyaya kaydedildi)");
+        } catch (AccessDeniedException ex) {
+            durumEtiketi.setText("Dosyaya kaydedilemedi!");
+            JOptionPane.showMessageDialog(anaPanel,
+                    "kartlar.txt dosyasına yazma izni yok.\nDeğişiklikler yalnızca uygulama açıkken geçerli olacak.",
+                    "Hata", JOptionPane.ERROR_MESSAGE);
         } catch (IOException ex) {
             durumEtiketi.setText("Dosyaya kaydedilemedi!");
             JOptionPane.showMessageDialog(anaPanel,
                     "Veriler dosyaya yazılamadı:\n" + ex.getMessage(),
                     "Hata", JOptionPane.ERROR_MESSAGE);
+        }
+    }
+
+    // Tablo sıralanmış ya da filtrelenmiş olabilir; ekrandaki satır numarası
+    // dersin kart listesindeki sıraya (modeldeki satıra) çevrilir. Seçim yoksa -1.
+    private int seciliKartSirasi() {
+        int ekrandakiSatir = kartTablosu.getSelectedRow();
+        if (ekrandakiSatir < 0) {
+            return -1;
+        }
+        return kartTablosu.convertRowIndexToModel(ekrandakiSatir);
+    }
+
+    // ---- Arama (DocumentListener): kutudaki metin her değiştiğinde filtre yenilenir ----
+
+    @Override
+    public void insertUpdate(DocumentEvent e) {
+        aramaFiltresiniUygula();
+    }
+
+    @Override
+    public void removeUpdate(DocumentEvent e) {
+        aramaFiltresiniUygula();
+    }
+
+    @Override
+    public void changedUpdate(DocumentEvent e) {
+        aramaFiltresiniUygula();
+    }
+
+    // Soru (1) ve cevap (2) sütunlarında, büyük-küçük harf ayırmadan arar
+    private void aramaFiltresiniUygula() {
+        String aranan = aramaAlani.getText().trim();
+        if (aranan.isEmpty()) {
+            siralayici.setRowFilter(null);
+        } else {
+            siralayici.setRowFilter(RowFilter.regexFilter("(?iu)" + Pattern.quote(aranan), 1, 2));
         }
     }
 
